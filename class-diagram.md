@@ -1,6 +1,6 @@
 Welcome to the NetworkingInCPP!
 
-![NetworkingInCPP_class_diagram](https://github.com/user-attachments/assets/b7b72230-55d4-4388-9d4d-13338a81007d)
+![NetworkingInCPP_class_diagram](https://github.com/user-attachments/assets/6caaad2e-abf7-47bc-9346-ff350938cb7c)
 
 In order to create or modify this diagram you'll need to create an .svg (or other format) file using the following code and than reupload. unlike the case of mermaid, github does not render plantUML.
 
@@ -8,43 +8,43 @@ Here is the plantUML code for this class diagram.
 
 <div hidden>
 
-    @startuml NetworkingInCPP_class_diagram
+    @startuml
     skinparam linetype polyline
     together{
-        class tsdeque_message_T
-        class connection_message_T
+        class "tsdeque<message<T>>" as tsq_msgT
+        class "connection<message<T>>" as con_msgT
     }
 
     together{
-        class tsdeque_owned_message_T
-        class connection_owned_message_T
+        class "tsdeque<owned_message<T>>" as tsq_ownT
+        class "connection<owned_message<T>>" as con_ownT
     }
     
-    class message_header_T
-    class owned_message_T
-    class message_T
+    class "message_header<T>" as mheadT
+    class "owned<message<T>>" as ownT
+    class "message<T>" as msgT
 
-    class server_T
-    class client_T
+    class "server<T>" as server
+    class "client<T>" as client
 
 
-    message_T <-d- owned_message_T
-    message_header_T <-d- message_T
+    msgT <-d- ownT
+    mheadT <-d- msgT
 
-    tsdeque_owned_message_T <-d- connection_owned_message_T
-    tsdeque_owned_message_T <-- server_T
-    connection_owned_message_T --o server_T
+    tsq_ownT <-d- con_ownT
+    tsq_ownT <-- server
+    con_ownT --o server
     
     
-    tsdeque_message_T <-d- connection_message_T
-    tsdeque_message_T <-- client_T
-    connection_message_T <-- client_T
+    tsq_msgT <-d- con_msgT
+    tsq_msgT <-- client
+    con_msgT <-- client
 
-    tsdeque_owned_message_T o-- owned_message_T
-    owned_message_T ..> connection_owned_message_T
+    tsq_ownT o-- ownT
+    ownT ..> con_ownT
 
-    tsdeque_owned_message_T -[hidden]r- message_T
-    tsdeque_message_T o-l- message_T
+    tsq_ownT -[hidden]r- msgT
+    tsq_msgT o-l- msgT
     
     @enduml
 
